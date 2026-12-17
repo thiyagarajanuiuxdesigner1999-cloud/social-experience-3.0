@@ -1,0 +1,25 @@
+# Render Blueprint: one free web service. Shares the existing free PostgreSQL database "fitgpt-db"
+# (Render allows one free database per account) but keeps all data in its own schema (DB_SCHEMA).
+databases:
+  - name: fitgpt-db
+    plan: free
+
+services:
+  - type: web
+    name: social-experience-3
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fitgpt-db
+          property: connectionString
+      - key: DB_SCHEMA
+        value: social3

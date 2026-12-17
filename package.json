@@ -1,0 +1,10 @@
+{
+  "name": "social-experience-3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Social Experience 3.0: a working demo of View Frequency for stories (UI/UX concept by Thiyagarajan P).",
+  "main": "server/index.js",
+  "scripts": { "start": "node server/index.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "^8.13.1" }
+}
